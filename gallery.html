@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A3525;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+                radial-gradient(circle at 30% 80%, rgba(255,255,255,0.7) 0 2px, transparent 3px),
+                radial-gradient(circle at 90% 70%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+                linear-gradient(-45deg, #F3D0D7, #FFF6F8, #F8E1E7, #DDEBCB);
+            background-size: 180px 180px, 220px 220px, 260px 260px, 200px 200px, 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes starFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(12deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.35;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .animated-item {
+            animation: fadeInUp 0.9s ease both;
+        }
+
+        .star {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+            z-index: -1;
+            animation: starFloat 4s ease-in-out infinite;
+        }
+
+        .star.one {
+            top: 130px;
+            left: 45px;
+            font-size: 42px;
+        }
+
+        .star.two {
+            top: 320px;
+            right: 70px;
+            font-size: 34px;
+            animation-delay: 1s;
+        }
+
+        .star.three {
+            bottom: 120px;
+            left: 90px;
+            font-size: 46px;
+            animation-delay: 2s;
+        }
+
+        .star.four {
+            bottom: 230px;
+            right: 130px;
+            font-size: 28px;
+            animation-delay: 1.5s;
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 15px white;
+            z-index: -1;
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+        .sparkle.s1 {
+            top: 210px;
+            left: 25%;
+        }
+
+        .sparkle.s2 {
+            top: 520px;
+            left: 70%;
+            animation-delay: 0.7s;
+        }
+
+        .sparkle.s3 {
+            bottom: 180px;
+            left: 50%;
+            animation-delay: 1.2s;
+        }
+
+        header {
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            padding: 48px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "✦";
+            position: absolute;
+            font-size: 120px;
+            color: rgba(255,255,255,0.13);
+            top: -15px;
+            left: 70px;
+            animation: sparkle 2.5s infinite;
+        }
+
+        header::after {
+            content: "★";
+            position: absolute;
+            font-size: 150px;
+            color: rgba(255,255,255,0.12);
+            bottom: -60px;
+            right: 90px;
+            animation: starFloat 4s infinite;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            position: relative;
+            z-index: 1;
+            margin: 8px 0 0;
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: rgba(74, 112, 67, 0.92);
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #FFFDF8;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            letter-spacing: 1px;
+            color: #FFE8EF;
+        }
+
+        nav a.active {
+            font-weight: 700;
+            color: #FFE8EF;
+        }
+
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .gallery-section {
+            max-width: 1150px;
+            margin: 60px auto;
+            padding: 45px;
+            background: rgba(255, 253, 248, 0.82);
+            border-radius: 35px;
+            border: 3px solid rgba(232, 182, 192, 0.85);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+            backdrop-filter: blur(12px);
+        }
+
+        .title-box {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .title-box h2 {
+            color: #4A3525;
+            font-size: 35px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .title-box span {
+            color: #5F8D4E;
+        }
+
+        .title-box p {
+            color: #6b6b6b;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .audio-box {
+            max-width: 380px;
+            background: linear-gradient(135deg, #FFF6F8, #F8E1E7);
+            margin: 0 auto 40px auto;
+            padding: 22px;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(74, 53, 37, 0.12);
+            border: 2px solid rgba(74, 53, 37, 0.22);
+            text-align: center;
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-box::before {
+            content: "✧";
+            position: absolute;
+            top: 8px;
+            left: 18px;
+            font-size: 24px;
+            color: #5F8D4E;
+            animation: sparkle 1.8s infinite;
+        }
+
+        .audio-box::after {
+            content: "✦";
+            position: absolute;
+            bottom: 8px;
+            right: 18px;
+            font-size: 24px;
+            color: #D8A7B1;
+            animation: sparkle 2s infinite;
+        }
+
+        .audio-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(74, 53, 37, 0.18);
+        }
+
+        .audio-box p {
+            margin: 0 0 12px 0;
+            font-weight: 700;
+            color: #4A3525;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-card {
+            background: rgba(255, 253, 248, 0.95);
+            padding: 16px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+            text-align: center;
+            border: 2px solid rgba(74, 53, 37, 0.22);
+            transition: 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-card::before {
+            content: "★";
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            color: rgba(95, 141, 78, 0.35);
+            font-size: 22px;
+            z-index: 2;
+            transition: 0.4s ease;
+        }
+
+        .gallery-card:hover::before {
+            color: #5F8D4E;
+            transform: rotate(25deg) scale(1.2);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 18px 38px rgba(74, 53, 37, 0.22);
+            background: #FFF6F8;
+        }
+
+        .image-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid #4A3525;
+            position: relative;
+        }
+
+        .image-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(74,53,37,0.28), transparent 55%);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .gallery-card:hover .image-frame::after {
+            opacity: 1;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            transition: 0.6s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .gallery-card p {
+            margin-top: 12px;
+            color: #4A3525;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .gallery-card small {
+            display: block;
+            margin-top: 4px;
+            color: #6b6b6b;
+            font-size: 12px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #4A7043, #5F8D4E);
+            text-align: center;
+            padding: 22px;
+            color: white;
+            margin-top: 50px;
+            box-shadow: 0 -5px 18px rgba(0,0,0,0.10);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .gallery-section {
+                margin: 35px 18px;
+                padding: 30px 22px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px 10px;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            .title-box h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-card img {
+                height: 230px;
+            }
+
+            .star.one,
+            .star.two,
+            .star.three,
+            .star.four {
+                opacity: 0.5;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="star one">★</div>
+    <div class="star two">✦</div>
+    <div class="star three">✧</div>
+    <div class="star four">★</div>
+
+    <div class="sparkle s1"></div>
+    <div class="sparkle s2"></div>
+    <div class="sparkle s3"></div>
+
+    <header class="animated-item">
+        <h1>My Gallery</h1>
+        <p>Moments that mean a lot to me 💗</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html" class="active">Gallery</a>
+    </nav>
+
+    <section class="gallery-section">
+
+        <div class="title-box animated-item" style="animation-delay: 0.1s;">
+            <h2>My Photo <span>Gallery</span> ✨</h2>
+            <p>
+                This gallery shows some of my favourite memories, people, moments,
+                and little things that make my life more meaningful.
+            </p>
+        </div>
+
+        <div class="audio-box animated-item" style="animation-delay: 0.2s;">
+            <p>🎵 Play Music</p>
+
+            <audio controls loop>
+                <source src="audio/audio1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.3s;">
+                <div class="image-frame">
+                    <img src="image/bestie.jpeg" alt="Bestie">
+                </div>
+                <p>Bestie 💕</p>
+                <small>Sweet memories with my best friend</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.4s;">
+                <div class="image-frame">
+                    <img src="image/makeup.jpeg" alt="Makeup">
+                </div>
+                <p>Makeup 🌷</p>
+                <small>A soft and pretty moment</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.5s;">
+                <div class="image-frame">
+                    <img src="image/comfortfood.jpeg" alt="Comfort Food">
+                </div>
+                <p>Comfort Food 🍰</p>
+                <small>Food that makes me happy</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.6s;">
+                <div class="image-frame">
+                    <img src="image/mycat.jpeg" alt="My Cat">
+                </div>
+                <p>My Cat ✨</p>
+                <small>My cute little companion</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.7s;">
+                <div class="image-frame">
+                    <img src="image/cousin.jpeg" alt="Cousin">
+                </div>
+                <p>Cousin 💖</p>
+                <small>Family memories together</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.8s;">
+                <div class="image-frame">
+                    <img src="image/classmate.jpeg" alt="Classmate">
+                </div>
+                <p>Classmate 💞</p>
+                <small>Memories with classmates</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 0.9s;">
+                <div class="image-frame">
+                    <img src="image/view.jpeg" alt="View">
+                </div>
+                <p>View 🌿</p>
+                <small>A peaceful scenery</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1s;">
+                <div class="image-frame">
+                    <img src="image/mylove.jpeg" alt="My Love">
+                </div>
+                <p>My Love ❤️</p>
+                <small>A meaningful person in my life</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.1s;">
+                <div class="image-frame">
+                    <img src="image/cheatday.jpeg" alt="Cheat Day">
+                </div>
+                <p>Cheat Day 🌤</p>
+                <small>A happy food moment</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.2s;">
+                <div class="image-frame">
+                    <img src="image/zus.jpeg" alt="Zus Coffee">
+                </div>
+                <p>Zus Coffee ☕</p>
+                <small>Coffee time and chill</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.3s;">
+                <div class="image-frame">
+                    <img src="image/me.jpeg" alt="Me">
+                </div>
+                <p>Me ✨</p>
+                <small>A little memory of myself</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.4s;">
+                <div class="image-frame">
+                    <img src="image/flower.jpeg" alt="Flower">
+                </div>
+                <p>Flower 🌸</p>
+                <small>Soft and beautiful vibes</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.5s;">
+                <div class="image-frame">
+                    <img src="image/sofeabambam.jpeg" alt="Sofeabambam">
+                </div>
+                <p>Sofeabambam 🧸</p>
+                <small>A cute memory</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.6s;">
+                <div class="image-frame">
+                    <img src="image/study.jpeg" alt="Study">
+                </div>
+                <p>Study 📚</p>
+                <small>My student life journey</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.7s;">
+                <div class="image-frame">
+                    <img src="image/selfiehehe.jpeg" alt="Selfiehehe">
+                </div>
+                <p>Selfiehehe 😁</p>
+                <small>Random happy selfie</small>
+            </div>
+
+            <div class="gallery-card animated-item" style="animation-delay: 1.8s;">
+                <div class="image-frame">
+                    <img src="image/mey.jpeg" alt="mey">
+                </div>
+                <p>meycutiepie 🌟</p>
+                <small>A new special moment in my gallery</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 @hanisumayyah | Gallery Page</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+

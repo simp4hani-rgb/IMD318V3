@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biodata</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: #4A3525;
+            background: linear-gradient(-45deg, #F3D0D7, #FFF6F8, #F8E1E7, #DDEBCB);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND ANIMATION */
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 20px rgba(216, 167, 177, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(95, 141, 78, 0.45);
+            }
+
+            100% {
+                box-shadow: 0 0 20px rgba(216, 167, 177, 0.4);
+            }
+        }
+
+        .motion {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* FLOATING DECORATION */
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 253, 248, 0.35);
+            backdrop-filter: blur(6px);
+            z-index: -1;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .bubble.one {
+            width: 130px;
+            height: 130px;
+            top: 150px;
+            left: 40px;
+        }
+
+        .bubble.two {
+            width: 90px;
+            height: 90px;
+            top: 430px;
+            right: 55px;
+            animation-delay: 1s;
+        }
+
+        .bubble.three {
+            width: 160px;
+            height: 160px;
+            bottom: 80px;
+            left: 100px;
+            animation-delay: 2s;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            padding: 45px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            top: -70px;
+            left: -40px;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: rgba(255,255,255,0.10);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -60px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(74, 112, 67, 0.92);
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #FFFDF8;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            letter-spacing: 1px;
+            color: #FFE8EF;
+        }
+
+        nav a.active {
+            font-weight: 700;
+            color: #FFE8EF;
+        }
+
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1050px;
+            background: rgba(255, 253, 248, 0.82);
+            margin: 60px auto;
+            padding: 55px;
+            border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+            border: 3px solid rgba(232, 182, 192, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        .title-box {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .title-box h2 {
+            color: #4A3525;
+            font-size: 35px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .title-box span {
+            color: #5F8D4E;
+        }
+
+        .title-box p {
+            color: #6b6b6b;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 680px;
+            margin: auto;
+        }
+
+        /* PROFILE CARD */
+        .profile-card {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background: linear-gradient(135deg, #F8E1E7, #FFF6F8);
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border: 1px solid rgba(74, 53, 37, 0.15);
+            transition: 0.4s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+        }
+
+        .profile-img-box {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-img-box::before {
+            content: "";
+            position: absolute;
+            width: 205px;
+            height: 205px;
+            background: linear-gradient(135deg, #5F8D4E, #D8A7B1);
+            border-radius: 50%;
+            top: -12px;
+            left: -12px;
+            z-index: 0;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .profile-img-box img {
+            position: relative;
+            z-index: 1;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 7px solid #FFFDF8;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            transition: 0.5s ease;
+        }
+
+        .profile-img-box img:hover {
+            transform: scale(1.07) rotate(3deg);
+        }
+
+        .profile-text h3 {
+            color: #4A3525;
+            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .profile-text p {
+            color: #5a5a5a;
+            line-height: 1.9;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        .tag-row {
+            margin-top: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #5F8D4E;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin: 4px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+        }
+
+        /* INFO CARDS */
+        .quick-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: #FFF6F8;
+            padding: 22px;
+            border-radius: 22px;
+            text-align: center;
+            border: 1px solid rgba(74, 53, 37, 0.12);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+            transition: 0.4s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: #F8E1E7;
+            box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+        }
+
+        .info-card h4 {
+            color: #5F8D4E;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: #5a5a5a;
+            line-height: 1.6;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            color: #5a5a5a;
+            overflow: hidden;
+            border-radius: 22px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+            border: 1px solid rgba(74, 53, 37, 0.12);
+            margin-bottom: 45px;
+        }
+
+        tr {
+            transition: 0.3s ease;
+        }
+
+        tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        tr:nth-child(odd) {
+            background: #F8E1E7;
+        }
+
+        tr:nth-child(even) {
+            background: #FFF6F8;
+        }
+
+        td {
+            padding: 18px 25px;
+            font-weight: 500;
+        }
+
+        td:first-child {
+            font-weight: 700;
+            color: #4A3525;
+            width: 30%;
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            margin-bottom: 45px;
+            text-align: center;
+        }
+
+        .video-section h2 {
+            color: #4A3525;
+            margin-bottom: 18px;
+            font-size: 28px;
+        }
+
+        .youtube-video {
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(255, 246, 248, 0.92);
+            padding: 22px;
+            border-radius: 30px;
+            box-shadow: 0 15px 38px rgba(0,0,0,0.12);
+            border: 2px solid rgba(74, 53, 37, 0.25);
+            transition: 0.4s ease;
+        }
+
+        .youtube-video:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.16);
+        }
+
+        .video-frame {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 4px solid #4A3525;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-caption {
+            margin-top: 16px;
+            font-weight: 700;
+            color: #4A3525;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ABOUT ME */
+        .about-box {
+            background: linear-gradient(135deg, #FFF6F8, #F8E1E7);
+            padding: 38px;
+            border-radius: 30px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(74, 53, 37, 0.12);
+            transition: 0.4s ease;
+        }
+
+        .about-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.13);
+        }
+
+        .about-box h2 {
+            color: #4A3525;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .about-box p {
+            color: #5a5a5a;
+            line-height: 1.9;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #4A7043, #5F8D4E);
+            text-align: center;
+            padding: 22px;
+            color: white;
+            margin-top: 50px;
+            box-shadow: 0 -5px 18px rgba(0,0,0,0.10);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            main {
+                margin: 35px 18px;
+                padding: 30px 22px;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 28px;
+            }
+
+            .profile-text p {
+                text-align: center;
+            }
+
+            .quick-info {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px 10px;
+            }
+
+            table, tr, td {
+                display: block;
+                width: 100%;
+            }
+
+            td:first-child {
+                width: 100%;
+                padding-bottom: 5px;
+            }
+
+            td {
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .title-box h2 {
+                font-size: 28px;
+            }
+
+            .profile-text h3 {
+                font-size: 23px;
+            }
+
+            .profile-img-box::before {
+                width: 185px;
+                height: 185px;
+            }
+
+            .profile-img-box img {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bubble one"></div>
+    <div class="bubble two"></div>
+    <div class="bubble three"></div>
+
+    <header class="motion">
+        <h1>My Biodata</h1>
+        <p>Get to know more about me</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="biodata.html" class="active">Biodata</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <main>
+
+        <section class="title-box motion" style="animation-delay: 0.1s;">
+            <h2>Personal <span>Information</span></h2>
+            <p>
+                This page contains my personal and academic information as a student of
+                Information Management at Universiti Teknologi MARA.
+            </p>
+        </section>
+
+        <section class="profile-card motion" style="animation-delay: 0.2s;">
+
+            <div class="profile-img-box">
+                <img src="image/hani3.jpeg" alt="Photo of Hani Sumayyah">
+            </div>
+
+            <div class="profile-text">
+                <h3>Hani Sumayyah Binti Abu Bakar</h3>
+
+                <p>
+                    I am a student who is currently studying Information Management at
+                    Universiti Teknologi MARA Kedah. I created this personal website as
+                    part of my IMD318 individual project. This website represents my identity,
+                    education journey, personal background, and learning experiences.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">Information Management</span>
+                    <span class="tag">UiTM Kedah</span>
+                    <span class="tag">IMD318 Project</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="quick-info motion" style="animation-delay: 0.3s;">
+
+            <div class="info-card">
+                <h4>My Programme</h4>
+                <p>Diploma in Information Management</p>
+            </div>
+
+            <div class="info-card">
+                <h4>My University</h4>
+                <p>Universiti Teknologi MARA Kedah</p>
+            </div>
+
+            <div class="info-card">
+                <h4>My Project</h4>
+                <p>Personal Website for IMD318</p>
+            </div>
+
+        </section>
+
+        <section class="motion" style="animation-delay: 0.4s;">
+            <table>
+                <tr>
+                    <td>Name</td>
+                    <td>Hani Sumayyah Binti Abu Bakar</td>
+                </tr>
+
+                <tr>
+                    <td>Student ID</td>
+                    <td>2024745195</td>
+                </tr>
+
+                <tr>
+                    <td>Programme</td>
+                    <td>Information Management</td>
+                </tr>
+
+                <tr>
+                    <td>Faculty</td>
+                    <td>Faculty of Information Science</td>
+                </tr>
+
+                <tr>
+                    <td>University</td>
+                    <td>Universiti Teknologi MARA Kedah (UiTM)</td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td>simp4hani@gmail.com</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="video-section motion" style="animation-delay: 0.5s;">
+            <h2>My Video Project</h2>
+
+            <div class="youtube-video">
+                <div class="video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/BVwbM5PGqTI"
+                        title="My Self"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <p class="video-caption">
+                    YouTube Video Project 1
+                </p>
+            </div>
+        </section>
+
+        <section class="about-box motion" style="animation-delay: 0.6s;">
+
+            <h2>About Me</h2>
+
+            <p>
+                I am a person who is willing to learn new things and improve myself.
+                As a student, I always try my best to complete my tasks and gain useful
+                knowledge from every subject. I believe that learning is important because
+                it can help me become more confident and prepared for the future.
+                Through this personal website project, I can improve my creativity, basic
+                coding skills, and confidence in presenting information in a digital format.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 @Hanisumayyah | Personal Website</p>
+    </footer>
+
+</body>
+</html>
+
+

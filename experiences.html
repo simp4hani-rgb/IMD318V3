@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Experiences</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A3525;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                linear-gradient(135deg, rgba(74,53,37,0.05) 25%, transparent 25%) 0 0 / 60px 60px,
+                linear-gradient(225deg, rgba(95,141,78,0.08) 25%, transparent 25%) 0 0 / 60px 60px,
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.70) 0 3px, transparent 4px),
+                linear-gradient(-45deg, #F3D0D7, #FFF6F8, #F8E1E7, #DDEBCB);
+            background-size: 60px 60px, 60px 60px, 180px 180px, 400% 400%;
+            animation: backgroundMove 14s ease infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% {
+                background-position: 0 0, 0 0, 0 0, 0% 50%;
+            }
+
+            50% {
+                background-position: 30px 30px, -30px 30px, 40px 40px, 100% 50%;
+            }
+
+            100% {
+                background-position: 0 0, 0 0, 0 0, 0% 50%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-16px) rotate(6deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(95,141,78,0.45);
+            }
+
+            50% {
+                box-shadow: 0 0 34px rgba(216,167,177,0.70);
+            }
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+        }
+
+        .motion {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* DECORATION */
+        .decor {
+            position: fixed;
+            z-index: -1;
+            color: rgba(255, 255, 255, 0.86);
+            text-shadow: 0 0 14px rgba(255,255,255,0.8);
+            animation: floatIcon 4s ease-in-out infinite;
+        }
+
+        .decor.one {
+            top: 145px;
+            left: 50px;
+            font-size: 44px;
+        }
+
+        .decor.two {
+            top: 440px;
+            right: 75px;
+            font-size: 38px;
+            animation-delay: 1s;
+        }
+
+        .decor.three {
+            bottom: 120px;
+            left: 95px;
+            font-size: 42px;
+            animation-delay: 2s;
+        }
+
+        .decor.four {
+            bottom: 260px;
+            right: 150px;
+            font-size: 34px;
+            animation-delay: 1.5s;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            padding: 55px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255,255,255,0.10) 0px,
+                    rgba(255,255,255,0.10) 2px,
+                    transparent 2px,
+                    transparent 14px
+                );
+        }
+
+        header::after {
+            content: "EXPERIENCES";
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            transform: translateX(-50%);
+            font-size: 78px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            color: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-size: 43px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            position: relative;
+            z-index: 1;
+            margin: 10px 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(74, 112, 67, 0.92);
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #FFFDF8;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            letter-spacing: 1px;
+            color: #FFE8EF;
+        }
+
+        nav a.active {
+            font-weight: 700;
+            color: #FFE8EF;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1120px;
+            background: rgba(255, 253, 248, 0.86);
+            margin: 60px auto;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+            border: 3px solid rgba(74, 53, 37, 0.18);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        main::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 38px;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(#5F8D4E, #D8A7B1, #4A7043);
+            opacity: 0.55;
+        }
+
+        .title-box {
+            text-align: center;
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-box h2 {
+            color: #4A3525;
+            margin-bottom: 12px;
+            font-size: 34px;
+            font-weight: 700;
+        }
+
+        .title-box span {
+            color: #5F8D4E;
+        }
+
+        .title-box p {
+            text-align: center;
+            color: #6b6b6b;
+            line-height: 1.8;
+            max-width: 760px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        /* SUMMARY */
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #FFF6F8, #F8E1E7);
+            border: 1px solid rgba(74, 53, 37, 0.14);
+            border-radius: 24px;
+            padding: 22px 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.4s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 38px rgba(0,0,0,0.14);
+        }
+
+        .summary-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card h3 {
+            color: #5F8D4E;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .summary-card p {
+            color: #5a5a5a;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* EXPERIENCE LIST */
+        .experience-list {
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-card {
+            background: linear-gradient(135deg, #FFFDF8, #FFF6F8);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.09);
+            margin-bottom: 32px;
+            border: 1px solid rgba(74, 53, 37, 0.14);
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, transparent 50%, rgba(216,167,177,0.35) 50%);
+            border-radius: 0 30px 0 20px;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 22px 45px rgba(0,0,0,0.16);
+        }
+
+        .experience-inner {
+            display: grid;
+            grid-template-columns: 270px 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .image-box {
+            border-radius: 24px;
+            overflow: hidden;
+            border: 5px solid #4A3525;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .image-box::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(74,53,37,0.35), transparent 60%);
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .experience-card:hover .image-box::after {
+            opacity: 1;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            transition: 0.6s ease;
+        }
+
+        .experience-card:hover .image-box img {
+            transform: scale(1.1);
+        }
+
+        .experience-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .experience-content h3 {
+            color: #4A3525;
+            margin: 0;
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .badge {
+            background: #5F8D4E;
+            color: white;
+            padding: 7px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+        }
+
+        .place {
+            margin: 0 0 12px 0;
+            font-weight: 600;
+            color: #5F8D4E;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .experience-content p {
+            color: #5a5a5a;
+            line-height: 1.85;
+            text-align: justify;
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .learned-tags {
+            margin-top: 17px;
+        }
+
+        .learned-tags span {
+            display: inline-block;
+            background: #F8E1E7;
+            color: #4A3525;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 4px 0 0;
+            border: 1px solid rgba(74,53,37,0.15);
+        }
+
+        /* SKILLS */
+        .skills-section {
+            background: linear-gradient(135deg, #F8E1E7, #FFF6F8);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.10);
+            border: 1px solid rgba(74, 53, 37, 0.16);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .skills-section::before {
+            content: "✦";
+            position: absolute;
+            top: 18px;
+            right: 30px;
+            font-size: 42px;
+            color: rgba(95,141,78,0.25);
+            animation: floatIcon 3s infinite;
+        }
+
+        .skills-section h2 {
+            color: #4A3525;
+            margin-bottom: 35px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-item p {
+            margin: 0 0 10px 0;
+            font-weight: 600;
+            color: #4A3525;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skill-bar {
+            background: #FFFDF8;
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(74,53,37,0.22);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.07);
+        }
+
+        .skill-fill {
+            background: linear-gradient(90deg, #4A7043, #5F8D4E, #D8A7B1);
+            height: 100%;
+            border-radius: 20px;
+            animation: fillBar 1.6s ease both;
+        }
+
+        .w90 {
+            width: 90%;
+        }
+
+        .w85 {
+            width: 85%;
+        }
+
+        .w88 {
+            width: 88%;
+        }
+
+        .w80 {
+            width: 80%;
+        }
+
+        .quote-box {
+            margin-top: 35px;
+            padding: 32px;
+            text-align: center;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.16);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            font-size: 130px;
+            opacity: 0.14;
+            top: -35px;
+            left: 28px;
+        }
+
+        .quote-box h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-box p {
+            line-height: 1.8;
+            font-size: 15px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #4A7043, #5F8D4E);
+            text-align: center;
+            padding: 22px;
+            color: white;
+            margin-top: 50px;
+            box-shadow: 0 -5px 18px rgba(0,0,0,0.10);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                margin: 35px 18px;
+                padding: 30px 22px;
+            }
+
+            main::before {
+                left: 20px;
+            }
+
+            .summary-row,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .image-box img {
+                height: 260px;
+            }
+
+            .content-header {
+                flex-direction: column;
+            }
+
+            .experience-content p {
+                text-align: left;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px 10px;
+            }
+
+            header::after {
+                font-size: 43px;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .title-box h2 {
+                font-size: 28px;
+            }
+
+            .experience-content h3 {
+                font-size: 21px;
+            }
+
+            .image-box img {
+                height: 220px;
+            }
+
+            .decor {
+                opacity: 0.45;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decor one">✦</div>
+    <div class="decor two">◆</div>
+    <div class="decor three">✧</div>
+    <div class="decor four">◇</div>
+
+    <header class="motion">
+        <h1>My Experiences</h1>
+        <p>A showcase of my journey, work experiences, and skills</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="experiences.html" class="active">Experiences</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <main>
+
+        <section class="title-box motion" style="animation-delay: 0.1s;">
+            <h2>Work & <span>Practical Experiences</span></h2>
+            <p>
+                My experiences have helped me improve my communication, responsibility,
+                teamwork, and time management skills. These experiences also taught me how
+                to handle different tasks in real working environments.
+            </p>
+        </section>
+
+        <section class="summary-row motion" style="animation-delay: 0.2s;">
+            <div class="summary-card">
+                <div class="icon">📁</div>
+                <h3>Records</h3>
+                <p>Organizing and managing important documents.</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">💬</div>
+                <h3>Communication</h3>
+                <p>Dealing with people in a polite way.</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">🤝</div>
+                <h3>Teamwork</h3>
+                <p>Working together with staff and team members.</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">⏰</div>
+                <h3>Discipline</h3>
+                <p>Learning responsibility and time management.</p>
+            </div>
+        </section>
+
+        <section class="experience-list">
+
+            <section class="experience-card motion" style="animation-delay: 0.3s;">
+                <div class="experience-inner">
+
+                    <div class="image-box">
+                        <img src="image/intern.jpg" alt="Industrial Training at Hospital Seberang Jaya">
+                    </div>
+
+                    <div class="experience-content">
+                        <div class="content-header">
+                            <h3>Industrial Training at Jabatan Rekod Hospital Seberang Jaya</h3>
+                            <span class="badge">Industrial Training</span>
+                        </div>
+
+                        <p class="place">
+                            Medical Records Department | Hospital Seberang Jaya
+                        </p>
+
+                        <p>
+                            During my industrial training at Jabatan Rekod Hospital Seberang Jaya,
+                            I gained valuable experience in managing and organizing medical records.
+                            I learned how records are arranged, stored, and handled carefully to ensure
+                            that important information can be accessed properly when needed. This training
+                            helped me understand the importance of accuracy, confidentiality, and responsibility
+                            in records management.
+                        </p>
+
+                        <div class="learned-tags">
+                            <span>Records Management</span>
+                            <span>Accuracy</span>
+                            <span>Confidentiality</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="experience-card motion" style="animation-delay: 0.4s;">
+                <div class="experience-inner">
+
+                    <div class="image-box">
+                        <img src="image/barista.jpg" alt="Part-Time Job at Tealive">
+                    </div>
+
+                    <div class="experience-content">
+                        <div class="content-header">
+                            <h3>Part-Time Job at Tealive</h3>
+                            <span class="badge">Part-Time</span>
+                        </div>
+
+                        <p class="place">
+                            Customer Service & Food Beverage Industry
+                        </p>
+
+                        <p>
+                            Working part-time at Tealive gave me the opportunity to improve my
+                            communication and customer service skills. I learned how to take orders,
+                            prepare drinks, handle customers politely, and work together with team members.
+                            This experience also taught me to be more disciplined, patient, and responsible
+                            while working in a fast-paced environment.
+                        </p>
+
+                        <div class="learned-tags">
+                            <span>Customer Service</span>
+                            <span>Teamwork</span>
+                            <span>Fast-Paced Work</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </section>
+
+        <section class="skills-section motion" style="animation-delay: 0.5s;">
+            <h2>Skills & Competencies</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-item">
+                    <p>
+                        <span>Records Management</span>
+                        <span>90%</span>
+                    </p>
+                    <div class="skill-bar">
+                        <div class="skill-fill w90"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <p>
+                        <span>Customer Service</span>
+                        <span>85%</span>
+                    </p>
+                    <div class="skill-bar">
+                        <div class="skill-fill w85"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <p>
+                        <span>Teamwork</span>
+                        <span>88%</span>
+                    </p>
+                    <div class="skill-bar">
+                        <div class="skill-fill w88"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <p>
+                        <span>Time Management</span>
+                        <span>80%</span>
+                    </p>
+                    <div class="skill-bar">
+                        <div class="skill-fill w80"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="quote-box motion" style="animation-delay: 0.6s;">
+            <h3>Experience builds confidence</h3>
+            <p>
+                Every task and responsibility has helped me grow, improve my skills,
+                and become more prepared for future challenges.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 @Hanisumayyah | Experiences Page</p>
+    </footer>
+
+</body>
+</html>

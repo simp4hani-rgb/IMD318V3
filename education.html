@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Education</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A3525;
+            overflow-x: hidden;
+            background:
+                linear-gradient(rgba(255, 253, 248, 0.75), rgba(255, 253, 248, 0.75)),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(216, 167, 177, 0.18) 0px,
+                    rgba(216, 167, 177, 0.18) 2px,
+                    transparent 2px,
+                    transparent 28px
+                ),
+                linear-gradient(135deg, #F3D0D7, #FFF6F8, #DDEBCB);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes softGlow {
+            0%, 100% {
+                box-shadow: 0 0 12px rgba(95, 141, 78, 0.35);
+            }
+
+            50% {
+                box-shadow: 0 0 28px rgba(216, 167, 177, 0.65);
+            }
+        }
+
+        .motion {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            padding: 50px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "EDUCATION";
+            position: absolute;
+            left: 50%;
+            bottom: -20px;
+            transform: translateX(-50%);
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            color: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(74, 112, 67, 0.95);
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            margin: 0 14px;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #FFFDF8;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            letter-spacing: 1px;
+            color: #FFE8EF;
+        }
+
+        nav a.active {
+            font-weight: 700;
+            color: #FFE8EF;
+        }
+
+        /* MAIN */
+        .education-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 50px;
+            background: rgba(255, 253, 248, 0.92);
+            border-radius: 35px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+            border: 3px solid rgba(232, 182, 192, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .title-box {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title-box h2 {
+            color: #4A3525;
+            font-size: 35px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .title-box span {
+            color: #5F8D4E;
+        }
+
+        .title-box p {
+            color: #6b6b6b;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        /* SMALL SUMMARY */
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 55px;
+        }
+
+        .summary-card {
+            background: #FFF6F8;
+            padding: 22px 18px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(74, 53, 37, 0.12);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            transition: 0.4s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-8px);
+            background: #F8E1E7;
+            box-shadow: 0 16px 35px rgba(0,0,0,0.13);
+        }
+
+        .summary-card .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card h3 {
+            color: #5F8D4E;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .summary-card p {
+            color: #5a5a5a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(#5F8D4E, #D8A7B1, #4A7043);
+            transform: translateX(-50%);
+            border-radius: 20px;
+        }
+
+        .edu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 55px;
+            position: relative;
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            width: 26px;
+            height: 26px;
+            background: #5F8D4E;
+            border: 6px solid #FFFDF8;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: softGlow 2.5s infinite;
+        }
+
+        .edu-image-box,
+        .edu-content {
+            width: 45%;
+        }
+
+        /* GAMBAR DALAM FRAME KEMAS */
+        .edu-image-box {
+            height: 300px;
+            padding: 14px;
+            border-radius: 28px;
+            border: 5px solid #D8A7B1;
+            background: linear-gradient(135deg, #FFFDF8, #FFF6F8);
+            box-shadow: 0 14px 32px rgba(0,0,0,0.13);
+            transition: 0.4s ease;
+            overflow: hidden;
+        }
+
+        .edu-image-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 42px rgba(0,0,0,0.18);
+            border-color: #5F8D4E;
+        }
+
+        .edu-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 20px;
+            background: #FFFDF8;
+            transition: 0.5s ease;
+        }
+
+        .edu-image-box:hover img {
+            transform: scale(1.03);
+        }
+
+        .edu-content {
+            background: linear-gradient(135deg, #FFF6F8, #F8E1E7);
+            padding: 30px;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(74, 53, 37, 0.13);
+            transition: 0.4s ease;
+        }
+
+        .edu-content:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: #5F8D4E;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+        }
+
+        .edu-content h3 {
+            color: #4A3525;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .school-name {
+            color: #5F8D4E;
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .edu-content p {
+            color: #5a5a5a;
+            line-height: 1.9;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        .achievement {
+            margin-top: 15px;
+            background: rgba(255, 253, 248, 0.85);
+            border-left: 5px solid #D8A7B1;
+            padding: 14px 16px;
+            border-radius: 15px;
+            color: #4A3525;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .achievement strong {
+            color: #5F8D4E;
+        }
+
+        .quote-box {
+            margin-top: 55px;
+            text-align: center;
+            padding: 35px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-box::before {
+            content: "“";
+            position: absolute;
+            font-size: 140px;
+            opacity: 0.15;
+            top: -25px;
+            left: 30px;
+        }
+
+        .quote-box h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-box p {
+            font-size: 15px;
+            line-height: 1.8;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #4A7043, #5F8D4E);
+            text-align: center;
+            padding: 22px;
+            color: white;
+            margin-top: 50px;
+            box-shadow: 0 -5px 18px rgba(0,0,0,0.10);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .education-container {
+                margin: 35px 18px;
+                padding: 30px 22px;
+            }
+
+            .summary-row {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .edu-item,
+            .edu-item:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 40px;
+            }
+
+            .timeline-dot {
+                left: 15px;
+            }
+
+            .edu-image-box,
+            .edu-content {
+                width: 100%;
+            }
+
+            .edu-image-box {
+                height: 280px;
+                margin-bottom: 22px;
+            }
+
+            .edu-content p {
+                text-align: left;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px 10px;
+            }
+
+            header::before {
+                font-size: 45px;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .title-box h2 {
+                font-size: 28px;
+            }
+
+            .edu-content h3 {
+                font-size: 22px;
+            }
+
+            .edu-image-box {
+                height: 230px;
+                padding: 10px;
+            }
+
+            .quote-box h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="motion">
+        <h1>My Education</h1>
+        <p>My learning journey from school to university</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="education.html" class="active">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <main class="education-container">
+
+        <section class="title-box motion" style="animation-delay: 0.1s;">
+            <h2>My <span>Education Journey</span></h2>
+            <p>
+                Education has played an important role in shaping my personality,
+                knowledge, discipline, and confidence. Each stage of my learning journey
+                has given me valuable experiences and memories.
+            </p>
+        </section>
+
+        <section class="summary-row motion" style="animation-delay: 0.2s;">
+            <div class="summary-card">
+                <div class="icon">🏫</div>
+                <h3>Primary School</h3>
+                <p>Started early education and built basic learning skills.</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">🎓</div>
+                <h3>Secondary School</h3>
+                <p>Gained discipline, confidence, and meaningful school memories.</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="icon">💻</div>
+                <h3>University</h3>
+                <p>Currently studying Diploma in Information Management.</p>
+            </div>
+        </section>
+
+        <section class="timeline">
+
+            <div class="edu-item motion" style="animation-delay: 0.3s;">
+                <div class="timeline-dot"></div>
+
+                <div class="edu-image-box">
+                    <img src="image/skptk.jpg" alt="Primary School">
+                </div>
+
+                <div class="edu-content">
+                    <span class="level-badge">Primary School</span>
+                    <h3>Early Education</h3>
+
+                    <p class="school-name">
+                        Sekolah Kebangsaan Permatang To’Kandu
+                    </p>
+
+                    <p>
+                        I started my early education at Sekolah Kebangsaan Permatang
+                        To’Kandu. During this stage, I learned basic knowledge such as
+                        reading, writing, counting, and communication skills. This school
+                        helped me build confidence and develop a strong foundation in learning.
+                    </p>
+
+                    <div class="achievement">
+                        <strong>Focus:</strong> Basic learning, communication, discipline, and self-confidence.
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-item motion" style="animation-delay: 0.4s;">
+                <div class="timeline-dot"></div>
+
+                <div class="edu-image-box">
+                    <img src="image/mwj.jpg" alt="Secondary School">
+                </div>
+
+                <div class="edu-content">
+                    <span class="level-badge">Secondary School</span>
+                    <h3>School Experience</h3>
+
+                    <p class="school-name">
+                        SABK Maktab Wan Jah
+                    </p>
+
+                    <p>
+                        I continued my secondary education at SABK Maktab Wan Jah.
+                        This school gave me many meaningful experiences and taught me
+                        about discipline, responsibility, teamwork, and time management.
+                        I also became more focused on my studies and personal growth.
+                    </p>
+
+                    <div class="achievement">
+                        <strong>Achievement:</strong> I achieved 3A in SPM.
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-item motion" style="animation-delay: 0.5s;">
+                <div class="timeline-dot"></div>
+
+                <div class="edu-image-box">
+                    <img src="image/uitm1.png" alt="University">
+                </div>
+
+                <div class="edu-content">
+                    <span class="level-badge">University</span>
+                    <h3>Higher Education</h3>
+
+                    <p class="school-name">
+                        Universiti Teknologi MARA (UiTM) Kedah
+                    </p>
+
+                    <p>
+                        I am currently pursuing my Diploma in Information Management
+                        at Universiti Teknologi MARA Kedah. Through this programme,
+                        I learn about information organization, records management,
+                        technology, communication, and digital skills that are useful
+                        for my future career.
+                    </p>
+
+                    <div class="achievement">
+                        <strong>Programme:</strong> Diploma in Information Management.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="quote-box motion" style="animation-delay: 0.6s;">
+            <h3>Education is a journey of growth</h3>
+            <p>
+                Every school and learning experience has helped me become more confident,
+                responsible, and ready to face new challenges in the future.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 @hanisumayyah | Education Page</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+

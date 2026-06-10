@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Website</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #4A3525;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,0.75) 0 3px, transparent 4px),
+                radial-gradient(circle at 80% 15%, rgba(216,167,177,0.45) 0 4px, transparent 5px),
+                radial-gradient(circle at 35% 85%, rgba(95,141,78,0.22) 0 4px, transparent 5px),
+                linear-gradient(-45deg, #F3D0D7, #FFF6F8, #F8E1E7, #DDEBCB);
+            background-size: 170px 170px, 230px 230px, 260px 260px, 400% 400%;
+            animation: backgroundMove 13s ease infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% {
+                background-position: 0 0, 0 0, 0 0, 0% 50%;
+            }
+
+            50% {
+                background-position: 45px 45px, -45px 45px, 45px -45px, 100% 50%;
+            }
+
+            100% {
+                background-position: 0 0, 0 0, 0 0, 0% 50%;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatImage {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0.35;
+                transform: scale(0.8) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(12deg);
+            }
+        }
+
+        @keyframes floatDecor {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-18px) rotate(8deg);
+            }
+        }
+
+        .motion {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* BACKGROUND DECORATION */
+        .decor {
+            position: fixed;
+            z-index: -1;
+            color: rgba(255,255,255,0.9);
+            text-shadow: 0 0 15px rgba(255,255,255,0.9);
+            animation: floatDecor 4s ease-in-out infinite;
+        }
+
+        .decor.one {
+            top: 140px;
+            left: 55px;
+            font-size: 45px;
+        }
+
+        .decor.two {
+            top: 420px;
+            right: 75px;
+            font-size: 38px;
+            animation-delay: 1s;
+        }
+
+        .decor.three {
+            bottom: 130px;
+            left: 90px;
+            font-size: 42px;
+            animation-delay: 2s;
+        }
+
+        .decor.four {
+            bottom: 260px;
+            right: 150px;
+            font-size: 35px;
+            animation-delay: 1.5s;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #5F8D4E, #4A7043);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "✦";
+            position: absolute;
+            font-size: 135px;
+            color: rgba(255,255,255,0.12);
+            top: -25px;
+            left: 80px;
+            animation: sparkle 2.5s infinite;
+        }
+
+        header::after {
+            content: "WELCOME";
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            transform: translateX(-50%);
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: 12px;
+            color: rgba(255,255,255,0.08);
+            white-space: nowrap;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 1;
+            font-size: 42px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            position: relative;
+            z-index: 1;
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: rgba(74, 112, 67, 0.92);
+            text-align: center;
+            padding: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 14px;
+            font-weight: 500;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            width: 0;
+            height: 2px;
+            background: #FFFDF8;
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            letter-spacing: 1px;
+            color: #FFE8EF;
+        }
+
+        nav a.active {
+            color: #FFE8EF;
+            font-weight: 700;
+        }
+
+        /* AUDIO */
+        .audio-box {
+            max-width: 380px;
+            background: rgba(255, 253, 248, 0.88);
+            margin: 35px auto 0;
+            padding: 20px 22px;
+            border-radius: 28px;
+            border: 2px solid rgba(74, 53, 37, 0.18);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audio-box::before {
+            content: "✧";
+            position: absolute;
+            top: 8px;
+            left: 18px;
+            font-size: 24px;
+            color: #5F8D4E;
+            animation: sparkle 1.8s infinite;
+        }
+
+        .audio-box::after {
+            content: "✦";
+            position: absolute;
+            bottom: 8px;
+            right: 18px;
+            font-size: 24px;
+            color: #D8A7B1;
+            animation: sparkle 2s infinite;
+        }
+
+        .audio-box:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+        }
+
+        .audio-box p {
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #4A3525;
+            letter-spacing: 0.5px;
+        }
+
+        audio {
+            width: 100%;
+        }
+
+        /* HERO INTRO */
+        .hero {
+            max-width: 1150px;
+            margin: 50px auto;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 45px;
+            background: rgba(255, 253, 248, 0.86);
+            border-radius: 38px;
+            border: 3px solid rgba(232, 182, 192, 0.85);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.13);
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(95,141,78,0.18), rgba(216,167,177,0.30));
+            border-radius: 35px;
+            top: -35px;
+            right: -35px;
+            transform: rotate(18deg);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: rgba(255, 246, 248, 0.9);
+            border-radius: 50%;
+            bottom: -55px;
+            left: -45px;
+        }
+
+        .hero-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text .label {
+            display: inline-block;
+            background: #F8E1E7;
+            color: #4A3525;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            border: 1px solid rgba(74,53,37,0.14);
+        }
+
+        .hero-text h2 {
+            color: #4A3525;
+            font-size: 40px;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .hero-text h2 span {
+            color: #5F8D4E;
+        }
+
+        .hero-text h3 {
+            color: #D17C8D;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            line-height: 1.9;
+            text-align: justify;
+            color: #5a5a5a;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-main {
+            background: #5F8D4E;
+            color: white;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.13);
+        }
+
+        .btn-main:hover {
+            background: #4A7043;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+        }
+
+        .btn-second {
+            background: #FFF6F8;
+            color: #4A3525;
+            border: 2px solid #D8A7B1;
+        }
+
+        .btn-second:hover {
+            background: #F8E1E7;
+            transform: translateY(-5px);
+        }
+
+        /* HERO COLLAGE WITH 3 IMAGES */
+        .hero-collage {
+            position: relative;
+            height: 430px;
+            z-index: 1;
+        }
+
+        .photo-card {
+            position: absolute;
+            background: #FFFDF8;
+            padding: 10px;
+            border-radius: 28px;
+            border: 2px solid rgba(74,53,37,0.18);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.16);
+            transition: 0.5s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.04) rotate(0deg);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .main-photo {
+            width: 260px;
+            height: 300px;
+            top: 55px;
+            left: 100px;
+            animation: floatImage 3s ease-in-out infinite;
+        }
+
+        .side-photo-one {
+            width: 185px;
+            height: 200px;
+            top: 0;
+            left: 0;
+            transform: rotate(-8deg);
+            animation: floatImage 3.5s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        .side-photo-two {
+            width: 185px;
+            height: 200px;
+            right: 0;
+            bottom: 15px;
+            transform: rotate(8deg);
+            animation: floatImage 3.8s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            margin: 45px 20px 28px;
+        }
+
+        .section-title h2 {
+            color: #4A3525;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 span {
+            color: #5F8D4E;
+        }
+
+        .section-title p {
+            color: #6b6b6b;
+        }
+
+        /* INTRO CARDS */
+        .cards {
+            max-width: 1100px;
+            margin: 0 auto 65px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 0 25px;
+        }
+
+        .card {
+            background: rgba(255, 253, 248, 0.92);
+            border-radius: 26px;
+            padding: 25px 18px;
+            text-align: center;
+            border: 2px solid rgba(232, 182, 192, 0.9);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: 0.4s ease;
+            text-decoration: none;
+            color: #4a4a4a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "✦";
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            color: rgba(95,141,78,0.28);
+            font-size: 20px;
+            transition: 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: rotate(20deg) scale(1.2);
+            color: #5F8D4E;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 18px 38px rgba(0,0,0,0.15);
+            background: #F8E1E7;
+        }
+
+        .card .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #5F8D4E;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #5a5a5a;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #4A7043, #5F8D4E);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            box-shadow: 0 -5px 18px rgba(0,0,0,0.10);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                margin: 35px 20px;
+                padding: 35px 25px;
+            }
+
+            .hero-text p {
+                text-align: center;
+            }
+
+            .button-row {
+                justify-content: center;
+            }
+
+            .hero-collage {
+                height: 390px;
+                max-width: 430px;
+                margin: auto;
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px 10px;
+            }
+
+            header::after {
+                font-size: 48px;
+                letter-spacing: 5px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 31px;
+            }
+
+            .hero-text h2 {
+                font-size: 30px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-collage {
+                height: 330px;
+            }
+
+            .main-photo {
+                width: 210px;
+                height: 250px;
+                left: 75px;
+                top: 45px;
+            }
+
+            .side-photo-one,
+            .side-photo-two {
+                width: 145px;
+                height: 160px;
+            }
+
+            .decor {
+                opacity: 0.45;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decor one">✦</div>
+    <div class="decor two">◆</div>
+    <div class="decor three">✧</div>
+    <div class="decor four">◇</div>
+
+    <header class="motion">
+        <h1>My Personal Website</h1>
+        <p>Welcome to my personal website</p>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="biodata.html">Biodata</a>
+        <a href="experiences.html">Experiences</a>
+        <a href="education.html">Education</a>
+        <a href="family.html">Family</a>
+        <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <!-- BACKGROUND MUSIC PLAYER -->
+    <div class="audio-box motion" style="animation-delay: 0.1s;">
+        <p>🎵 Play Music</p>
+
+        <audio controls loop>
+            <source src="audio/audio1.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <section class="hero motion" style="animation-delay: 0.2s;">
+        <div class="hero-text">
+            <span class="label">Personal Website Project</span>
+
+            <h2>Hello, I am <span>Hani Sumayyah</span></h2>
+            <h3>Information Management Student</h3>
+
+            <p>
+                Welcome to my personal website. This website was created to introduce
+                myself, my education journey, my experiences, my family, and my gallery.
+                It also shows my creativity and basic web design skills using HTML and CSS.
+            </p>
+
+            <div class="button-row">
+                <a href="biodata.html" class="btn btn-main">Explore My Biodata</a>
+                <a href="gallery.html" class="btn btn-second">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="hero-collage">
+            <div class="photo-card side-photo-one">
+                <img src="image/2.jpeg" alt="Intro Photo 1">
+            </div>
+
+            <div class="photo-card main-photo">
+                <img src="image/hani2.jpeg" alt="Photo of Hani Sumayyah">
+            </div>
+
+            <div class="photo-card side-photo-two">
+                <img src="image/1.jpeg" alt="Intro Photo 2">
+            </div>
+        </div>
+    </section>
+
+    <section class="section-title motion" style="animation-delay: 0.3s;">
+        <h2>Explore <span>My Website</span></h2>
+        <p>Click any section below to know more about me</p>
+    </section>
+
+    <section class="cards">
+
+        <a href="biodata.html" class="card motion" style="animation-delay: 0.4s;">
+            <div class="icon">👩🏻‍🎓</div>
+            <h3>Biodata</h3>
+            <p>Personal information and short introduction about myself.</p>
+        </a>
+
+        <a href="education.html" class="card motion" style="animation-delay: 0.5s;">
+            <div class="icon">📚</div>
+            <h3>Education</h3>
+            <p>My education background from school until university.</p>
+        </a>
+
+        <a href="family.html" class="card motion" style="animation-delay: 0.6s;">
+            <div class="icon">👨‍👩‍👧‍👦</div>
+            <h3>Family</h3>
+            <p>A special page about my family and their support.</p>
+        </a>
+
+        <a href="experiences.html" class="card motion" style="animation-delay: 0.7s;">
+            <div class="icon">💼</div>
+            <h3>Experiences</h3>
+            <p>My work, internship, and learning experiences.</p>
+        </a>
+
+        <a href="gallery.html" class="card motion" style="animation-delay: 0.8s;">
+            <div class="icon">🖼️</div>
+            <h3>Gallery</h3>
+            <p>Collection of photos, memories, and creative works.</p>
+        </a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 @Hanisumayyah | All Rights Reserved</p>
+    </footer>
+
+    </a>
+</body>
+</html>
+
+
+
+
+
+
+
+   
